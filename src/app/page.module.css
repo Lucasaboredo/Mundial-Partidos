@@ -1,142 +1,776 @@
+/* ═══════════════════════════════════════
+   PAGE LAYOUT
+═══════════════════════════════════════ */
+
 .page {
-  --background: #fafafa;
-  --foreground: #fff;
+  min-height: 100vh;
+  background: var(--bg-page);
+}
 
-  --text-primary: #000;
-  --text-secondary: #666;
+/* ═══════════════════════════════════════
+   HERO — FIFA 2026 STYLE
+═══════════════════════════════════════ */
 
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--teal-dark);
+  padding: 3.5rem 1.25rem 3.5rem;
+  text-align: center;
+}
 
+@media (min-width: 640px) {
+  .hero {
+    padding: 5rem 2rem 5rem;
+  }
+}
+
+/* Organic color blobs — FIFA 2026 look */
+.hero::before,
+.hero::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Top-left teal-green blob */
+.hero::before {
+  width: 380px;
+  height: 380px;
+  top: -120px;
+  left: -100px;
+  background: var(--green);
+  opacity: 0.55;
+  filter: blur(0px);
+  border-radius: 53% 47% 60% 40% / 50% 60% 40% 50%;
+}
+
+/* Bottom-right orange blob */
+.hero::after {
+  width: 340px;
+  height: 340px;
+  bottom: -120px;
+  right: -80px;
+  background: var(--orange);
+  opacity: 0.6;
+  border-radius: 40% 60% 47% 53% / 60% 40% 55% 45%;
+}
+
+/* Extra blobs via pseudo-elements on inner wrapper */
+.heroBlob1 {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  top: -40px;
+  right: 15%;
+  background: var(--red);
+  border-radius: 60% 40% 53% 47% / 47% 60% 40% 53%;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.heroBlob2 {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  bottom: -30px;
+  left: 20%;
+  background: var(--yellow);
+  border-radius: 40% 60% 70% 30% / 60% 30% 70% 40%;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.heroBlob3 {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  top: 30%;
+  left: 5%;
+  background: var(--teal-light);
+  border-radius: 70% 30% 50% 50% / 40% 60% 40% 60%;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.heroInner {
+  position: relative;
+  z-index: 2;
+}
+
+.heroBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.4rem 1rem;
+  border-radius: 100px;
+  margin-bottom: 1.5rem;
+  animation: fadeDown 0.6s ease-out both;
+  backdrop-filter: blur(4px);
+  white-space: nowrap;
+  max-width: 90vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 400px) {
+  .heroBadge {
+    font-size: 0.58rem;
+    padding: 0.35rem 0.75rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+.heroIcon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.heroTitle {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3.2rem, 14vw, 8rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 0.9;
+  color: #ffffff;
+  text-shadow: 0 4px 24px rgba(0,0,0,0.3);
+  margin-bottom: 1rem;
+  animation: fadeDown 0.6s ease-out 0.1s both;
+}
+
+/* Each word gets a different color accent */
+.heroTitle .wordFixture {
+  color: #ffffff;
+}
+.heroTitle .wordDel {
+  color: var(--yellow-light);
+}
+.heroTitle .wordMundial {
+  color: var(--yellow-light);
+}
+
+.heroSub {
+  font-size: clamp(0.85rem, 3vw, 1rem);
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 400;
+  max-width: 480px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.6;
+  animation: fadeDown 0.6s ease-out 0.2s both;
+}
+
+/* Stats row */
+.heroStats {
   display: flex;
-  flex: 1;
+  justify-content: center;
+  gap: 0;
+  animation: fadeDown 0.6s ease-out 0.3s both;
+  flex-wrap: wrap;
+}
+
+.heroStat {
+  display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
+  gap: 0.2rem;
+  padding: 0.75rem 1.25rem;
+  position: relative;
 }
 
-.main {
-  display: flex;
-  flex: 1;
-  width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
+/* Dividers between stats */
+.heroStat + .heroStat::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 20%;
+  height: 60%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.2);
 }
 
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
+.heroStatNum {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  color: var(--yellow-light);
+  letter-spacing: 0.05em;
+  line-height: 1;
 }
 
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
+.heroStatLabel {
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.55);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
   font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
 }
 
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
-}
+/* ═══════════════════════════════════════
+   COLOR STRIPE — under hero
+═══════════════════════════════════════ */
 
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ctas {
+.colorStripe {
   display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
+  height: 6px;
 }
 
-.ctas a {
+.colorStripe span:nth-child(1) { flex: 1; background: var(--green); }
+.colorStripe span:nth-child(2) { flex: 1; background: var(--orange); }
+.colorStripe span:nth-child(3) { flex: 1; background: var(--red); }
+.colorStripe span:nth-child(4) { flex: 1; background: var(--yellow); }
+.colorStripe span:nth-child(5) { flex: 1; background: var(--teal-light); }
+
+/* ═══════════════════════════════════════
+   CONTROLS BAR
+═══════════════════════════════════════ */
+
+.controls {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem 1.25rem 0.75rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  animation: fadeUp 0.6s ease-out 0.35s both;
+}
+
+@media (min-width: 640px) {
+  .controls {
+    padding: 2rem 2rem 1rem;
+  }
+}
+
+.controlsTop {
+  display: flex;
   align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
-  cursor: pointer;
-  width: fit-content;
+  gap: 1rem;
+  width: 100%;
+}
+
+/* Search */
+.searchWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 0.8rem 1.1rem 0.8rem 2.75rem;
+  background: #ffffff;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-size: 16px; /* prevent iOS zoom */
+  font-family: 'Inter', inherit;
+  font-weight: 400;
+  transition: border-color 0.25s, box-shadow 0.25s;
+  box-shadow: var(--shadow-card);
+}
+
+.searchInput::placeholder {
+  color: var(--text-muted);
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 92, 99, 0.15);
+}
+
+@media (min-width: 640px) {
+  .searchInput {
+    font-size: 0.95rem;
+  }
+}
+
+/* Filter strip */
+.filterStrip {
+  margin-left: -1.25rem;
+  margin-right: -1.25rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .filterStrip {
+    margin-left: -2rem;
+    margin-right: -2rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.filterScroll {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-right: 1.25rem;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.filterScroll::-webkit-scrollbar {
+  display: none;
+}
+
+.filterBtn {
+  flex-shrink: 0;
+  padding: 0.5rem 1.1rem;
+  border-radius: 100px;
+  border: 2px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  touch-action: manipulation;
+  box-shadow: var(--shadow-card);
+}
+
+.filterBtn:hover {
+  background: var(--teal-dark);
+  border-color: var(--teal-dark);
+  color: #ffffff;
+}
+
+.filterBtn:active {
+  transform: scale(0.95);
+}
+
+.filterBtnActive {
+  background: var(--teal-dark);
+  border-color: var(--teal-dark);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(13, 92, 99, 0.35);
+}
+
+/* ═══════════════════════════════════════
+   MAIN CONTENT
+═══════════════════════════════════════ */
+
+.content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 5rem;
+}
+
+@media (min-width: 640px) {
+  .content {
+    padding: 2rem 2rem 5rem;
+  }
+}
+
+/* ═══════════════════════════════════════
+   GROUP SECTION
+═══════════════════════════════════════ */
+
+.groupSection {
+  margin-bottom: 2.5rem;
+  animation: fadeUp 0.5s ease-out both;
+}
+
+@media (min-width: 640px) {
+  .groupSection {
+    margin-bottom: 3.5rem;
+  }
+}
+
+.groupHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Colored left accent bar — cycles through FIFA 2026 colors */
+.groupAccentA { border-left: 4px solid var(--teal); }
+.groupAccentB { border-left: 4px solid var(--green-bright); }
+.groupAccentC { border-left: 4px solid var(--orange); }
+.groupAccentD { border-left: 4px solid var(--red-light); }
+.groupAccentE { border-left: 4px solid var(--yellow); }
+.groupAccentF { border-left: 4px solid var(--teal-light); }
+.groupAccentG { border-left: 4px solid var(--green); }
+.groupAccentH { border-left: 4px solid var(--orange-light); }
+.groupAccentI { border-left: 4px solid var(--red); }
+.groupAccentJ { border-left: 4px solid var(--teal); }
+.groupAccentK { border-left: 4px solid var(--green-bright); }
+.groupAccentL { border-left: 4px solid var(--yellow-light); }
+
+.groupLabel {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.06em;
+  color: var(--teal-dark);
+  white-space: nowrap;
+  padding-left: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .groupLabel {
+    font-size: 2rem;
+  }
+}
+
+.groupDivider {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border-strong) 0%, transparent 100%);
+  min-width: 20px;
+}
+
+.groupCount {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ═══════════════════════════════════════
+   MATCH GRID
+═══════════════════════════════════════ */
+
+.matchesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+@media (min-width: 560px) {
+  .matchesGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  .matchesGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ═══════════════════════════════════════
+   MATCH CARD
+═══════════════════════════════════════ */
+
+.card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1rem 1.1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  transition:
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+  cursor: default;
+  overflow: hidden;
+  position: relative;
+  box-shadow: var(--shadow-card);
+}
+
+@media (min-width: 640px) {
+  .card {
+    padding: 1.25rem 1.4rem 1.4rem;
+    border-radius: 16px;
+    gap: 1.1rem;
+  }
+}
+
+/* Colored top strip on card — varies by group */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--teal);
+  border-radius: 16px 16px 0 0;
+  transition: height 0.25s ease;
+}
+
+.cardAccentGreen::before  { background: var(--green-bright); }
+.cardAccentOrange::before { background: var(--orange); }
+.cardAccentRed::before    { background: var(--red-light); }
+.cardAccentYellow::before { background: var(--yellow); }
+.cardAccentTealL::before  { background: var(--teal-light); }
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--border-strong);
+  }
+
+  .card:hover::before {
+    height: 5px;
+  }
+
+  .card:hover .flagWrapper {
+    transform: scale(1.06);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  }
+}
+
+/* Card Meta Row */
+.cardMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding-top: 0.15rem; /* breathing room under top accent */
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.metaChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
   font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+.metaChip svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  opacity: 0.7;
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+.metaDate {
+  color: var(--teal);
+  font-weight: 700;
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
-  }
-
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
-  }
+.metaDividerDot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  flex-shrink: 0;
 }
 
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
-  }
+/* Card Teams */
+.cardTeams {
+  display: grid;
+  grid-template-columns: 1fr 40px 1fr;
+  align-items: center;
+  gap: 0.5rem;
+}
 
-  .intro {
-    gap: 16px;
-  }
-
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
+@media (min-width: 400px) {
+  .cardTeams {
+    grid-template-columns: 1fr 48px 1fr;
+    gap: 0.75rem;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
+.team {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.flagWrapper {
+  width: 52px;
+  height: 38px;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  flex-shrink: 0;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+@media (min-width: 400px) {
+  .flagWrapper {
+    width: 60px;
+    height: 44px;
+    border-radius: 8px;
   }
+}
 
-  .page {
-    --background: #000;
-    --foreground: #000;
+.flagImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
 
-    --text-primary: #ededed;
-    --text-secondary: #999;
+.teamName {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: center;
+  line-height: 1.25;
+  word-break: break-word;
+  hyphens: auto;
+  max-width: 100%;
+}
 
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
+@media (min-width: 400px) {
+  .teamName {
+    font-size: 0.82rem;
   }
+}
+
+/* VS Separator */
+.vsSeparator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  flex-shrink: 0;
+}
+
+.vsText {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  color: var(--teal-dark);
+  line-height: 1;
+  background: var(--bg-page);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+}
+
+@media (min-width: 400px) {
+  .vsText {
+    font-size: 1.35rem;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Card Footer */
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+  flex-wrap: wrap;
+}
+
+.groupTag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal-dark);
+  background: rgba(13, 92, 99, 0.08);
+  border: 1px solid rgba(13, 92, 99, 0.18);
+  padding: 0.2rem 0.6rem;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+.locationTag {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 55%;
+}
+
+.locationTag svg {
+  width: 11px;
+  height: 11px;
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════
+   EMPTY STATE
+═══════════════════════════════════════ */
+
+.emptyState {
+  text-align: center;
+  padding: 4rem 1.5rem;
+  max-width: 380px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+.emptyIcon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.emptyTitle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.emptyMsg {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ═══════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════ */
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
